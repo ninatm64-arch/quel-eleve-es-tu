@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quel élève es-tu ?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0d0d0d;
+    color: #f0ece0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: radial-gradient(ellipse at 60% 20%, #2a1a4e 0%, #0d0d0d 60%);
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #c084fc;
+    border: 1px solid #7c3aed44;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 2rem;
+    animation: fadeIn 0.6s ease;
+  }
+  .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: #f0ece0;
+    animation: slideUp 0.7s ease;
+  }
+  .title span {
+    color: #a78bfa;
+  }
+  .subtitle {
+    font-size: 1.1rem;
+    color: #a09a8a;
+    max-width: 500px;
+    margin: 1.5rem auto 2.5rem;
+    line-height: 1.7;
+    animation: fadeIn 1s ease;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: #7c3aed;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 16px 40px;
+    border-radius: 999px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: transform 0.2s, background 0.2s;
+    animation: fadeIn 1.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .cta-btn:hover { background: #6d28d9; transform: scale(1.04); }
+
+  .personas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 4rem 2rem;
+    background: #111;
+  }
+  .persona-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    width: 220px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .persona-card:hover { transform: translateY(-6px); border-color: #7c3aed; }
+  .persona-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .persona-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+  }
+  .persona-desc { font-size: 0.85rem; color: #7a7468; line-height: 1.5; }
+  .drole .persona-name { color: #f59e0b; }
+  .chaotique .persona-name { color: #f87171; }
+  .logique .persona-name { color: #34d399; }
+
+  .how {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: #0d0d0d;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    margin-bottom: 2.5rem;
+    color: #f0ece0;
+  }
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .step { background: #1a1a1a; border-radius: 16px; padding: 1.5rem; width: 200px; }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: #7c3aed33;
+    line-height: 1;
+  }
+  .step-text { font-size: 0.9rem; color: #a09a8a; margin-top: 0.5rem; }
+
+  .footer-cta {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: radial-gradient(ellipse at 40% 80%, #1e0a3e 0%, #0d0d0d 60%);
+  }
+  .footer-cta .title { font-size: clamp(2.5rem, 7vw, 5rem); }
+  .footer-cta .subtitle { margin: 1rem auto 2rem; }
+
+  .download-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 0.85rem;
+    color: #a09a8a;
+    margin-top: 1.5rem;
+  }
+  .download-badge strong { color: #f0ece0; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="tag">✦ Quiz de personnalité</div>
+  <h1 class="title">Quel<br><span>élève</span><br>es-tu ?</h1>
+  <p class="subtitle">7 questions absurdes sur la vie en cours. Découvre si tu es drôle, chaotique ou d'une logique redoutable.</p>
+  <a href="#how" class="cta-btn">Découvrir ↓</a>
+</section>
+
+<section class="personas">
+  <div class="persona-card drole">
+    <div class="persona-icon">😂</div>
+    <div class="persona-name">Drôle</div>
+    <p class="persona-desc">Le comique de la promo. Tu transformes n'importe quel cours en stand-up.</p>
+  </div>
+  <div class="persona-card chaotique">
+    <div class="persona-icon">🌀</div>
+    <div class="persona-name">Chaotique</div>
+    <p class="persona-desc">Imprévisible et plein d'idées folles. Le prof vérifie la porte avant de commencer.</p>
+  </div>
+  <div class="persona-card logique">
+    <div class="persona-icon">🧠</div>
+    <div class="persona-name">Logique</div>
+    <p class="persona-desc">Planning Excel, fiches colorées et paix intérieure face à tout QCM.</p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2 class="section-title">Comment ça marche ?</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <p class="step-text">Lance l'application sur ton ordi</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <p class="step-text">Réponds à 7 questions absurdes (A ou B)</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <p class="step-text">Découvre ton profil d'élève secret !</p>
+    </div>
+  </div>
+</section>
+
+<section class="footer-cta">
+  <div class="tag">✦ Disponible maintenant</div>
+  <h2 class="title">Prêt à<br><span>découvrir</span><br>qui tu es ?</h2>
+  <p class="subtitle">Télécharge l'application et lance le quiz !</p>
+  <a href="file-2" class="cta-btn">Télécharger l'app ↓</a>
+  <div class="download-badge">
+    <strong>file-2</strong> · Application Mac · Python 3
+  </div>
+</section>
+
+</body>
+</html>
